@@ -393,29 +393,50 @@ img.menu {
 	/* margin-top: 0; */
 	border-radius: 50%;
 }
-#group-info{
-    float: left;
-    margin: auto;
-    position:relative;
-    top: 0;
-    left: 0;
-    overflow:visible;
-    width:auto;
-	height: 350px;
-    text-align: center;
+.group-info{
+    clear: both;
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    column-gap: 20px;
+    margin: 1.2em 0 1.8em;
+    width: auto;
+    height: auto;
+    text-align: left;
     border-color: black;
-	display:block;
 }
-  #group-info > img.group{
-    max-height:100;
-    max-width:100px;
-    margin:20px 35px;
+  .group-info > br{
+	display: none;
+  }
+  .group-info > img.group{
+    grid-row: 1 / span 4;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    margin: 0;
     border-radius: 50%;
   }
 
-  #group-info > ul{
+  .group-info > .name,
+  .group-info > .title,
+  .group-info > .link{
+	grid-column: 2;
+  }
+
+  .group-info > h3.name{
+	margin-top: 0;
+	padding-top: 0;
+	margin-bottom: 0.2em;
+  }
+
+  .group-info > .title{
+	font-weight: bold;
+	margin-bottom: 0.4em;
+  }
+
+  .group-info > ul{
+	grid-column: 2;
 	text-align: left;
-	padding-top: 20px;
+	padding-top: 0;
 	padding-bottom: 20px;
   }
   #info{
